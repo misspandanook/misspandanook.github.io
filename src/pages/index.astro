@@ -1,0 +1,101 @@
+---
+// 首頁：主視覺、活動橫幅、分類入口、新品、購買流程
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Banner from '../components/Banner.astro';
+import YarnBall from '../components/deco/YarnBall.astro';
+import site from '../data/site.json';
+import { CATEGORIES, getProducts, sortByNewest, productsUrl, url } from '../lib/shop.js';
+
+const products = getProducts();
+// 新品上架：新品優先、依上架日期新到舊，排除售完，最多 8 個
+const latest = sortByNewest(products.filter((p) => p.status !== '已售完')).slice(0, 8);
+const countOf = (name) => products.filter((p) => p.category === name).length;
+// 分類卡片輪流使用的柔和底色
+const tones = ['orange', 'oat'];
+---
+<BaseLayout description={site.intro}>
+  <section class="hero">
+    <div class="container hero-in">
+      <div>
+        <p class="hello">Hello，歡迎來逛逛 ☺︎</p>
+        <h1>{site.brandName}</h1>
+        <p class="tagline">{site.tagline}</p>
+        <p class="intro">{site.intro}</p>
+        <div class="cta">
+          <a class="btn" href={url('/products/')}>看全部商品</a>
+          <a class="btn ghost" href={url('/how-to-buy/')}>怎麼購買？</a>
+        </div>
+      </div>
+      <div class="art"><YarnBall size={240} /></div>
+    </div>
+  </section>
+
+  <Banner />
+
+  <section class="section container">
+    <h2>逛逛分類</h2>
+    <div class="stitch" aria-hidden="true"></div>
+    <div class="cats">
+      {CATEGORIES.map((c, i) => (
+        <a class:list={['cat', tones[i % tones.length]]} href={productsUrl({ category: c.name })}>
+          <strong>{c.name}</strong>
+          <span>{c.desc}</span>
+          <small>{countOf(c.name)} 件商品 →</small>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {latest.length > 0 && (
+    <section class="section container">
+      <h2>新品上架</h2>
+      <div class="stitch" aria-hidden="true"></div>
+      <div class="grid">
+        {latest.map((p) => <ProductCard product={p} />)}
+      </div>
+      <p class="more"><a class="btn ghost" href={url('/products/')}>看更多商品</a></p>
+    </section>
+  )}
+
+  <section class="section container">
+    <div class="howto">
+      <div>
+        <h2>第一次在這裡買東西？</h2>
+        <p class="muted">本站只展示商品，下單會到 7-11 賣貨便或全家好賣+，到門市取貨付款都很方便。</p>
+      </div>
+      <a class="btn" href={url('/how-to-buy/')}>看購買流程</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { background: var(--oat); padding: 36px 0 34px; overflow: hidden; }
+  .hero-in { display: grid; gap: 10px; align-items: center; }
+  .hello { margin: 0 0 6px; font-weight: 700; color: var(--primary-text); }
+  .hero h1 { font-size: clamp(1.75rem, 6.4vw, 2.7rem); }
+  .tagline { max-width: 26em; margin: 0 0 10px; font-family: var(--font-title); font-size: 1.12rem; line-height: 1.8; color: var(--ink); }
+  .intro { max-width: 32em; color: var(--muted); }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .art { display: none; justify-self: center; }
+  @media (min-width: 760px) {
+    .hero { padding: 56px 0; }
+    .hero-in { grid-template-columns: 1.4fr 1fr; }
+    .art { display: block; }
+  }
+
+  .cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (min-width: 760px) { .cats { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .cat { display: flex; flex-direction: column; gap: 4px; padding: 16px; min-height: 140px; border-radius: var(--radius-card); color: var(--ink); text-decoration: none; transition: transform .3s ease, box-shadow .3s ease; }
+  .cat:hover, .cat:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .cat strong { font-family: var(--font-title); font-weight: 400; font-size: 1.2rem; }
+  .cat span { font-size: .92rem; color: var(--muted); flex: 1; line-height: 1.6; }
+  .cat small { font-weight: 700; font-size: .88rem; }
+  .cat.oat    { background: var(--oat); }          .cat.oat small    { color: var(--muted); }
+  .cat.orange { background: var(--primary-soft); } .cat.orange small { color: var(--primary-text); }
+  .more { text-align: center; margin-top: 26px; }
+  .howto { display: grid; gap: 14px; padding: 24px; border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow); }
+  .howto h2 { margin: 0 0 4px; }
+  .howto p { margin: 0; }
+  @media (min-width: 760px) { .howto { grid-template-columns: 1fr auto; align-items: center; } }
+</style>

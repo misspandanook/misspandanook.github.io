@@ -1,0 +1,64 @@
+---
+// 頁首：品牌名＋選單（手機上收成「選單」按鈕）
+import site from '../data/site.json';
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import { CATEGORIES, productsUrl, url } from '../lib/shop.js';
+const path = Astro.url.pathname;
+const pages = [
+  ['全部商品', url('/products/')],
+  ['如何購買', url('/how-to-buy/')],
+  ['常見問題', url('/faq/')],
+  ['關於我', url('/about/')],
+];
+---
+<header class="hd">
+  <div class="container hd-in">
+    <a class="logo" href={url('/')}>
+      <!-- Logo 圖片在 src/assets/brand/logo.png，換成新檔案（同檔名）就會更新 -->
+      <Image src={logo} alt={`${site.brandName} 首頁`} height={120} loading="eager" />
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>選單</button>
+    <nav id="site-nav" class="nav" data-nav aria-label="主選單">
+      {pages.map(([name, href]) => (
+        <a href={href} aria-current={path === href ? 'page' : undefined}>{name}</a>
+      ))}
+      <div class="cats">
+        <span class="muted">分類</span>
+        {CATEGORIES.map((c) => <a href={productsUrl({ category: c.name })}>{c.name}</a>)}
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hd { position: sticky; top: 0; z-index: 25; background: rgba(255, 255, 255, .95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .hd-in { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+  .logo { display: flex; align-items: center; min-height: 44px; }
+  .logo :global(img) { height: 60px; width: auto; }
+  .menu-btn { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--oat); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 74px; padding: 8px 16px 18px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
+  .nav.open { display: grid; }
+  .nav a { display: flex; align-items: center; min-height: 48px; color: var(--ink); text-decoration: none; border-bottom: 1px dashed var(--line); }
+  .nav a[aria-current='page'] { color: var(--primary-text); font-weight: 700; }
+  .cats { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; padding-top: 10px; }
+  .cats a { border: 0; }
+  /* 桌機：選單攤開成一排（分類只在手機選單出現） */
+  @media (min-width: 860px) {
+    .menu-btn, .cats { display: none; }
+    .nav { display: flex; position: static; gap: 28px; padding: 0; border: 0; background: none; box-shadow: none; }
+    .nav a { border: 0; }
+    .nav a:hover { color: var(--primary-text); }
+  }
+</style>
+
+<script>
+  // 手機選單開關
+  const btn = document.querySelector('[data-menu-btn]');
+  const nav = document.querySelector('[data-nav]');
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? '關閉' : '選單';
+  });
+</script>

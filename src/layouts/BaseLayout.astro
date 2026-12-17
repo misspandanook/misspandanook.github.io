@@ -1,0 +1,62 @@
+---
+// 每一頁共用的外框：<head>（標題、描述、分享預覽、字體）、頁首、頁尾
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+import { url } from '../lib/shop.js';
+
+// 每頁可以傳入：title 標題、description 描述、image 分享預覽圖、type 頁面類型
+const { title, description = site.tagline, image, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title}｜${site.brandName}` : `${site.brandName}｜${site.tagline}`;
+const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// 沒有指定預覽圖時，用 public/og-default.jpg
+const ogImage = new URL(image || url('/og-default.jpg'), Astro.site).href;
+---
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <meta name="theme-color" content="#FFFFFF" />
+
+    <!-- 分享到 LINE / FB / Threads 時顯示的預覽（Open Graph） -->
+    <meta property="og:site_name" content={site.brandName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="zh_TW" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- 字體：標題 jf open 粉圓（Huninn）、內文 Noto Sans TC，都是免費開源字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- 用「先不擋畫面、載完再套用」的方式載入字體，網頁會開得比較快 -->
+    <link rel="preload" as="style" href={FONT_CSS} />
+    <link rel="stylesheet" href={FONT_CSS} media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href={FONT_CSS} /></noscript>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到主要內容</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  /* 鍵盤使用者按 Tab 時第一個出現的「跳到主要內容」 */
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: #fff; }
+  .skip:focus { top: 12px; }
+</style>

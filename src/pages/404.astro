@@ -1,0 +1,22 @@
+---
+// 找不到頁面（404）
+import BaseLayout from '../layouts/BaseLayout.astro';
+import YarnBall from '../components/deco/YarnBall.astro';
+import { url } from '../lib/shop.js';
+---
+<BaseLayout title="找不到這一頁" description="這一頁不見了，回首頁或去逛逛商品吧！">
+  <section class="section container nf">
+    <YarnBall size={160} />
+    <h1>哎呀，毛線球滾到不見了…</h1>
+    <p class="muted">你要找的頁面可能已經下架，或網址打錯了一個字。<br />沒關係，我們從這裡重新開始吧！</p>
+    <p class="cta">
+      <a class="btn" href={url('/products/')}>去逛逛商品</a>
+      <a class="btn ghost" href={url('/')}>回首頁</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf { text-align: center; display: grid; justify-items: center; padding-top: 48px; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+</style>

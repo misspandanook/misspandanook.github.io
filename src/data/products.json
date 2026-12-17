@@ -1,0 +1,314 @@
+[
+  {
+    "id": "bear-001",
+    "name": "蜂蜜小熊玩偶",
+    "category": "手作成品",
+    "subcategory": "玩偶",
+    "price": 880,
+    "status": "現貨",
+    "makingDays": null,
+    "colors": [
+      "焦糖橘",
+      "奶茶色"
+    ],
+    "tags": [
+      "送禮",
+      "療癒小物"
+    ],
+    "level": "",
+    "images": [
+      "bear-001.jpg"
+    ],
+    "shortDesc": "圓滾滾的小熊，抱在手裡剛剛好。",
+    "description": "使用柔軟的牛奶棉線鉤織，內填可水洗的填充棉。適合放在床頭、辦公桌，也很適合當成送給朋友的小禮物。\n\n每隻小熊都是手工完成，表情會有一點點不一樣喔！",
+    "specs": {
+      "尺寸": "約 15 × 10 cm",
+      "材質": "牛奶棉線、PP 填充棉",
+      "重量": "約 80 g"
+    },
+    "careNote": "建議手洗，用中性清潔劑輕輕按壓，不要扭轉，平放陰乾。",
+    "links": {
+      "myship": "https://myship.7-11.com.tw/general/detail/GM2612151229773",
+      "famistore": ""
+    },
+    "isNew": true,
+    "createdAt": "2026-12-10"
+  },
+  {
+    "id": "bag-001",
+    "name": "暖陽條紋托特包",
+    "category": "手作成品",
+    "subcategory": "包包",
+    "price": 1680,
+    "status": "接單製作",
+    "makingDays": 14,
+    "colors": [
+      "橘 × 白",
+      "黑 × 白",
+      "全白"
+    ],
+    "tags": [
+      "送禮",
+      "可訂製"
+    ],
+    "level": "",
+    "images": [
+      "bag-001.jpg"
+    ],
+    "shortDesc": "俐落的條紋托特，每天背都不膩。",
+    "description": "用棉麻線鉤織，挺度好、不易變形，A4 文件也放得下。\n\n下單時請在備註寫上想要的配色，我會照著幫你鉤。",
+    "specs": {
+      "尺寸": "約 35 × 30 cm（不含提把）",
+      "材質": "棉麻線",
+      "提把長度": "約 50 cm"
+    },
+    "careNote": "髒污處用濕布局部擦拭即可；整個清洗請手洗後平放陰乾，避免曝曬。",
+    "links": {
+      "myship": "https://myship.7-11.com.tw/general/detail/GM2612151229773",
+      "famistore": ""
+    },
+    "isNew": false,
+    "createdAt": "2026-11-20"
+  },
+  {
+    "id": "yarn-001",
+    "name": "牛奶棉線 5 股（50g）",
+    "category": "毛線",
+    "subcategory": "棉線",
+    "price": 75,
+    "status": "現貨",
+    "makingDays": null,
+    "colors": [
+      "奶油白",
+      "焦糖橘",
+      "可可棕",
+      "炭黑"
+    ],
+    "tags": [
+      "新手友善",
+      "玩偶用"
+    ],
+    "level": "新手",
+    "images": [
+      "yarn-001.jpg"
+    ],
+    "shortDesc": "我做玩偶最常用的線，柔軟又好鉤。",
+    "description": "觸感柔軟、不易起毛球，很適合新手練習和鉤玩偶。\n\n顏色會因螢幕略有差異，以實品為準。",
+    "specs": {
+      "重量": "50 g / 球",
+      "長度": "約 110 m",
+      "線材粗細": "5 股（中細）",
+      "適用鉤針": "3.0–3.5 mm",
+      "成分": "牛奶棉"
+    },
+    "careNote": "成品建議手洗、平放陰乾；線材請放在乾燥處，避免陽光直射。",
+    "links": {
+      "myship": "https://myship.7-11.com.tw/general/detail/GM2612151229773",
+      "famistore": ""
+    },
+    "isNew": true,
+    "createdAt": "2026-12-15"
+  },
+  {
+    "id": "yarn-002",
+    "name": "棉麻線（100g）",
+    "category": "毛線",
+    "subcategory": "棉麻線",
+    "price": 150,
+    "status": "已售完",
+    "makingDays": null,
+    "colors": [
+      "原色",
+      "黑"
+    ],
+    "tags": [
+      "包包用"
+    ],
+    "level": "進階",
+    "images": [
+      "yarn-002.jpg"
+    ],
+    "shortDesc": "做包包、杯墊的好夥伴，自然的手感。",
+    "description": "帶有麻的挺度和自然光澤，適合鉤包包、杯墊、置物籃等需要立體感的作品。線比較硬一點，建議有一些基礎再挑戰。",
+    "specs": {
+      "重量": "100 g / 球",
+      "長度": "約 160 m",
+      "線材粗細": "粗",
+      "適用鉤針": "4.0–5.0 mm",
+      "成分": "棉 70%、麻 30%"
+    },
+    "careNote": "成品可手洗，洗後整形平放陰乾。",
+    "links": {
+      "myship": "https://myship.7-11.com.tw/general/detail/GM2612151229773",
+      "famistore": ""
+    },
+    "isNew": false,
+    "createdAt": "2026-10-05"
+  },
+  {
+    "id": "book-001",
+    "name": "《第一次鉤玩偶就上手》",
+    "category": "鉤織書",
+    "subcategory": "玩偶",
+    "price": 380,
+    "status": "現貨",
+    "makingDays": null,
+    "colors": [],
+    "tags": [
+      "新手友善"
+    ],
+    "level": "新手",
+    "images": [
+      "book-001.jpg"
+    ],
+    "shortDesc": "圖解超清楚，我自己入門時讀的就是這本。",
+    "description": "從基本針法到 20 款可愛玩偶，每一步都有大圖解說，很適合完全沒碰過鉤針的朋友。",
+    "specs": {
+      "頁數": "128 頁",
+      "語言": "繁體中文",
+      "裝訂": "平裝"
+    },
+    "careNote": "",
+    "links": {
+      "myship": "https://myship.7-11.com.tw/general/detail/GM2612151229773",
+      "famistore": ""
+    },
+    "isNew": false,
+    "createdAt": "2026-11-01"
+  },
+  {
+    "id": "book-002",
+    "name": "《鉤織花樣 100 選》",
+    "category": "鉤織書",
+    "subcategory": "花樣圖鑑",
+    "price": 450,
+    "status": "現貨",
+    "makingDays": null,
+    "colors": [],
+    "tags": [
+      "進階練習"
+    ],
+    "level": "進階",
+    "images": [
+      "book-002.jpg"
+    ],
+    "shortDesc": "想讓作品更有變化？這本花樣圖鑑放手邊就對了。",
+    "description": "收錄 100 種織片花樣，每種都有織圖和成品照，適合已經會基本針法、想挑戰更多變化的朋友。",
+    "specs": {
+      "頁數": "160 頁",
+      "語言": "繁體中文",
+      "裝訂": "平裝"
+    },
+    "careNote": "",
+    "links": {
+      "myship": "https://myship.7-11.com.tw/general/detail/GM2612151229773",
+      "famistore": ""
+    },
+    "isNew": true,
+    "createdAt": "2026-12-12"
+  },
+  {
+    "id": "hook-001",
+    "name": "好握鉤針組（8 支）",
+    "category": "工具",
+    "subcategory": "鉤針",
+    "price": 520,
+    "status": "現貨",
+    "makingDays": null,
+    "colors": [
+      "橘",
+      "黑"
+    ],
+    "tags": [
+      "新手友善",
+      "送禮"
+    ],
+    "level": "通用",
+    "images": [
+      "hook-001.jpg"
+    ],
+    "shortDesc": "軟膠握柄，鉤再久手也不容易痠。",
+    "description": "附收納包，涵蓋 2.0–6.0 mm 共 8 種尺寸，從細線到粗線都能應付。",
+    "specs": {
+      "鉤針號數": "2.0 / 2.5 / 3.0 / 3.5 / 4.0 / 4.5 / 5.0 / 6.0 mm",
+      "材質": "鋁製針頭、軟膠握柄",
+      "內容": "鉤針 8 支、收納包 1 個"
+    },
+    "careNote": "用完擦乾放回收納包，避免針頭碰撞變形。",
+    "links": {
+      "myship": "https://myship.7-11.com.tw/general/detail/GM2612151229773",
+      "famistore": ""
+    },
+    "isNew": false,
+    "createdAt": "2026-11-15"
+  },
+  {
+    "id": "marker-001",
+    "name": "記號扣（20 入）",
+    "category": "工具",
+    "subcategory": "記號扣",
+    "price": 60,
+    "status": "現貨",
+    "makingDays": null,
+    "colors": [
+      "橘白混色"
+    ],
+    "tags": [
+      "新手友善",
+      "必備小物"
+    ],
+    "level": "通用",
+    "images": [
+      "marker-001.jpg"
+    ],
+    "shortDesc": "鉤圈圈必備，再也不怕數錯針。",
+    "description": "可開合式記號扣，鉤玩偶時標記每圈起點特別好用。",
+    "specs": {
+      "數量": "20 入",
+      "材質": "塑膠",
+      "尺寸": "約 2 cm"
+    },
+    "careNote": "",
+    "links": {
+      "myship": "https://myship.7-11.com.tw/general/detail/GM2612151229773",
+      "famistore": ""
+    },
+    "isNew": false,
+    "createdAt": "2026-11-15"
+  },
+  {
+    "id": "kit-001",
+    "name": "小熊玩偶材料包",
+    "category": "材料包",
+    "subcategory": "玩偶材料包",
+    "price": 490,
+    "status": "現貨",
+    "makingDays": null,
+    "colors": [
+      "焦糖橘",
+      "奶茶色"
+    ],
+    "tags": [
+      "新手友善",
+      "送禮"
+    ],
+    "level": "新手",
+    "images": [
+      "kit-001.jpg"
+    ],
+    "shortDesc": "線材、鉤針、眼睛和圖解一次備齊，打開就能開始鉤。",
+    "description": "跟店裡的蜂蜜小熊同款！材料包裡有鉤一隻小熊需要的所有東西，搭配手寫圖解和影片連結，第一次鉤玩偶也不用怕。\n\n完成尺寸約 15 cm。",
+    "specs": {
+      "內容": "牛奶棉線 2 球、3.0 mm 鉤針、安全眼睛、填充棉、記號扣、縫針、圖解",
+      "完成尺寸": "約 15 × 10 cm",
+      "適用鉤針": "3.0 mm（已附）"
+    },
+    "careNote": "完成的玩偶建議手洗，平放陰乾。",
+    "links": {
+      "myship": "https://myship.7-11.com.tw/general/detail/GM2612151229773",
+      "famistore": ""
+    },
+    "isNew": true,
+    "createdAt": "2026-12-16"
+  }
+]

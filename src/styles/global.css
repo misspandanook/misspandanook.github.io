@@ -1,0 +1,105 @@
+/* ───────────────────────────────────────────────
+   全站樣式：以橘、白、黑為主，粉圓標題＋圓角＋柔和陰影
+   ⭐ 想換顏色？只要改下面 :root 裡的色碼，全站會一起變。
+   ─────────────────────────────────────────────── */
+:root {
+  /* 背景：白 */
+  --bg: #FFFFFF;            /* 頁面底色 */
+  --oat: #F7F3EF;           /* 很淡的暖白：區塊底色 */
+  --card: #FFFFFF;          /* 卡片底色 */
+  --line: #ECE6E0;          /* 分隔線、邊框 */
+
+  /* 文字：黑（帶一點暖，比純黑柔和） */
+  --ink: #211C19;
+  --muted: #625953;
+
+  /* 主色：橘（購買按鈕） */
+  --primary: #B9561A;       /* 按鈕底色（白字對比符合 AA） */
+  --primary-hover: #9A4613;
+  --primary-text: #A24C16;  /* 價格、連結等「橘色文字」 */
+  --primary-soft: #FCE9DA;  /* 淡橘底，取自 Logo 的貓臉色 */
+  --primary-deco: #EDA978;  /* Logo 貓臉的淡橘：裝飾用（毛線球、分隔線） */
+
+  /* 標籤配色（目前全部用橘、白、黑、灰；想換色改這裡就好） */
+  --tag-ok-bg: #211C19;       --tag-ok-text: #FFFFFF;         /* 現貨：黑底白字 */
+  --tag-wait-bg: #FCE9DA;     --tag-wait-text: #A24C16;       /* 接單製作：淡橘底橘字 */
+  --tag-off-bg: #ECE6E0;      --tag-off-text: #625953;        /* 已售完：灰 */
+  --tag-new-bg: #B9561A;      --tag-new-text: #FFFFFF;        /* 新品：橘底白字 */
+  --tag-level-bg: #F1EDE9;    --tag-level-text: #211C19;      /* 難易度：淺灰 */
+
+  /* 圓角與陰影 */
+  --radius-card: 16px;
+  --radius: 16px;
+  --shadow: 0 2px 6px rgba(33, 28, 25, .05), 0 6px 18px rgba(33, 28, 25, .06);
+  --shadow-hover: 0 4px 10px rgba(33, 28, 25, .07), 0 14px 30px rgba(33, 28, 25, .1);
+
+  /* 字體：標題用粉圓體（圓潤可愛），內文用 Noto Sans TC（好讀） */
+  --font-title: "Huninn", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;          /* 手機上至少 16px */
+  line-height: 1.75;        /* 行高 1.7 以上 */
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; height: auto; }
+a { color: var(--primary-text); }
+h1, h2, h3 { font-family: var(--font-title); font-weight: 400; line-height: 1.4; margin: 0 0 .5em; letter-spacing: .02em; }
+h1 { font-size: 1.7rem; }
+h2 { font-size: 1.35rem; }
+
+/* 鍵盤操作時看得到目前位置 */
+:focus-visible { outline: 3px solid var(--primary-deco); outline-offset: 2px; border-radius: 6px; }
+
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.section { padding-top: 32px; padding-bottom: 32px; }
+.muted { color: var(--muted); }
+
+/* 按鈕：全圓角，點擊區至少 48px 高 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 24px;
+  border: 0; border-radius: 999px;
+  background: var(--primary); color: #fff;
+  font: inherit; font-weight: 700; text-decoration: none; text-align: center; cursor: pointer;
+  box-shadow: 0 3px 10px rgba(185, 86, 26, .22);
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+.btn:hover { background: var(--primary-hover); }
+.btn.ghost { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line), var(--shadow); }
+.btn.ghost:hover { background: var(--oat); }
+
+/* 小標籤 */
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .82rem; font-weight: 700; white-space: nowrap; line-height: 1.7; }
+.pill.ok    { background: var(--tag-ok-bg);    color: var(--tag-ok-text); }
+.pill.wait  { background: var(--tag-wait-bg);  color: var(--tag-wait-text); }
+.pill.off   { background: var(--tag-off-bg);   color: var(--tag-off-text); }
+.pill.new   { background: var(--tag-new-bg);   color: var(--tag-new-text); }
+.pill.level { background: var(--tag-level-bg); color: var(--tag-level-text); }
+
+/* 商品格子：手機 2 欄、平板 3 欄、桌機 4 欄 */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (min-width: 640px)  { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; } }
+
+/* 手繪感「針目」分隔線（一排小小的 V 字鎖鏈針） */
+.stitch {
+  height: 12px; margin: 4px 0 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' fill='none' stroke='%23E39A68' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M3 3q4 7 9 7M21 3q-4 7-9 7'/%3E%3C/svg%3E") left center / 24px 12px repeat-x;
+  opacity: .7;
+}
+
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 尊重「減少動態效果」設定：關掉動畫 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

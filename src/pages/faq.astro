@@ -1,0 +1,67 @@
+---
+// 常見問題：點題目可以展開／收合
+// 想改答案？直接改下面 faqs 裡 a 的文字；[ ] 是要你填的地方
+// 答案可以分段：用 \n\n 隔開
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+import { url } from '../lib/shop.js';
+
+const faqs = [
+  { q: '手作商品每件都一樣嗎？', a: '每一件都是我一針一針親手鉤的，所以大小、表情或顏色深淺可能會有一點點不同，這是手作獨一無二的地方，還請多多包容 ☺︎\n\n[ ]' },
+  { q: '可以客製顏色或尺寸嗎？', a: '[ ]' },
+  { q: '接單製作要等多久？', a: `每件商品需要的天數不一樣，請看商品頁上「接單製作・約 X 天」的標示，做好後就會寄出。現貨商品則是約 ${site.shipDays} 天內寄出。` },
+  { q: '運費怎麼算？', a: `超商取貨運費是 NT$ ${site.shippingFee}，結帳時會顯示在賣場頁面上（實際金額以賣場頁面為準）。` },
+  { q: '可以退換貨嗎？', a: '[ ]' },
+  { q: '毛線要怎麼選粗細和對應鉤針？', a: '每款毛線的商品頁「規格」裡都有寫建議的鉤針號數，照著選就不會錯。\n\n[ ]' },
+  { q: '鉤織作品要怎麼清洗保養？', a: '每件商品頁的「保養方式」都有寫。一般來說，建議用冷水手洗、輕輕按壓不要扭轉，再平放陰乾。\n\n[ ]' },
+  { q: '可以開立收據嗎？', a: '[ ]' },
+  { q: '有實體店面或市集擺攤嗎？', a: '[ ]' },
+];
+// 給 Google 看的常見問題結構化資料
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.filter((f) => !f.a.includes('[ ]')).map((f) => ({
+    '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+const line = site.social.line || site.social.instagram;
+---
+<BaseLayout title="常見問題" description="手作商品差異、客製、接單製作時間、運費、退換貨、毛線挑選與保養等常見問題。">
+  {jsonLd.mainEntity.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />}
+  <section class="section container narrow">
+    <h1>常見問題</h1>
+    <p class="lead">整理了大家最常問的問題，點題目就能看到回答。</p>
+    <div class="stitch" aria-hidden="true"></div>
+
+    <div class="faq">
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <div class="a">{f.a.split(/\n\s*\n/).map((t) => <p>{t}</p>)}</div>
+        </details>
+      ))}
+    </div>
+
+    <div class="ask">
+      <p>找不到你想問的嗎？直接問我最快！</p>
+      {line && <a class="btn" href={line} target="_blank" rel="noopener">LINE 問我</a>}
+      <a class="btn ghost" href={url('/how-to-buy/')}>看購買流程</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .narrow { max-width: 760px; }
+  .lead { color: var(--muted); }
+  .faq { display: grid; gap: 10px; }
+  details { border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; padding: 12px 18px; cursor: pointer; font-weight: 700; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '＋'; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--primary-soft); color: var(--primary-text); }
+  details[open] summary::after { content: '－'; }
+  .a { padding: 0 18px 14px; }
+  .a p { margin: 0 0 .7em; }
+  .ask { margin-top: 32px; padding: 22px; border-radius: var(--radius-card); background: var(--oat); text-align: center; display: grid; gap: 10px; justify-items: center; }
+  .ask p { margin: 0; font-weight: 700; }
+</style>

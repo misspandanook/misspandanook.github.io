@@ -1,0 +1,17 @@
+---
+// 商品照片元件：自動輸出 WebP、多種尺寸，並預設延遲載入（lazy）
+// eager 設為 true 時會立刻載入（用在首頁主圖、商品頁第一張大圖）
+import { Picture } from 'astro:assets';
+import { productImage } from '../lib/images.js';
+const { name, alt, sizes = '(min-width: 960px) 25vw, 50vw', eager = false, class: cls } = Astro.props;
+---
+<Picture
+  src={productImage(name, alt)}
+  alt={alt}
+  formats={['webp']}
+  widths={[300, 600, 900]}
+  sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  class={cls}
+/>

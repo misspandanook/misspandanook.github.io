@@ -1,0 +1,21 @@
+---
+// 手繪感毛線球＋鉤針（自己畫的 SVG，沒有版權問題）
+const { size = 220, color = 'var(--primary-deco)' } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 220 220" fill="none" aria-hidden="true" class="yarn">
+  <circle cx="100" cy="112" r="72" fill={color} opacity=".9" />
+  <g stroke="#FBF7F2" stroke-width="3" stroke-linecap="round" opacity=".75">
+    <path d="M38 92c30 18 92 20 124-2" />
+    <path d="M32 118c34 20 100 22 136-4" />
+    <path d="M44 146c28 14 82 16 112-4" />
+    <path d="M78 44c-22 40-20 104 4 136" />
+    <path d="M118 42c24 38 26 100 2 138" />
+  </g>
+  <path d="M168 150c22 10 30 30 18 50" stroke={color} stroke-width="3" stroke-linecap="round" />
+  <!-- 鉤針 -->
+  <g transform="rotate(-38 160 60)">
+    <rect x="150" y="10" width="10" height="110" rx="5" fill="var(--ink)" opacity=".85" />
+    <path d="M155 10c-6 0-8 6-4 9" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" />
+    <rect x="148" y="70" width="14" height="40" rx="7" fill="var(--primary)" />
+  </g>
+</svg>

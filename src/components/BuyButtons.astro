@@ -1,0 +1,46 @@
+---
+// 購買區（商品頁最重要的地方）
+// - 有 links.myship 就顯示「到 7-11 賣貨便下單」
+// - 有 links.famistore 就顯示「到全家好賣+下單」
+// - 接單製作：按鈕上方提醒出貨天數
+// - 已售完：隱藏購買按鈕，改成請客人 LINE 預訂
+// - 永遠顯示「LINE 問我」次要按鈕
+import site from '../data/site.json';
+const { product: p } = Astro.props;
+const soldOut = p.status === '已售完';
+const myship = p.links?.myship;
+const famistore = p.links?.famistore;
+const line = site.social.line || site.social.instagram;
+---
+<div class="buy">
+  {soldOut ? (
+    line
+      ? <a class="soldout-note" href={line} target="_blank" rel="noopener">已售完，想預訂或客製請 LINE 我 →</a>
+      : <p class="soldout-note">已售完，想預訂或客製歡迎私訊我</p>
+  ) : (
+    <>
+      {p.status === '接單製作' && p.makingDays && (
+        <p class="making">🧶 此商品為接單製作，下單後約 {p.makingDays} 天出貨</p>
+      )}
+      {myship && <a class="btn buy-btn" href={myship} target="_blank" rel="noopener">到 7-11 賣貨便下單</a>}
+      {famistore && <a class="btn buy-btn" href={famistore} target="_blank" rel="noopener">到全家好賣+下單</a>}
+      {(myship || famistore) ? (
+        <p class="hint">點擊後會前往超商賣場頁面完成下單與付款</p>
+      ) : (
+        <p class="making">賣場準備中，想先預訂可以 LINE 我喔！</p>
+      )}
+    </>
+  )}
+  {line && (
+    <a class="btn ghost" href={line} target="_blank" rel="noopener">想客製顏色或有問題？LINE 問我</a>
+  )}
+</div>
+
+<style>
+  .buy { display: grid; gap: 10px; }
+  .btn { width: 100%; }
+  .making { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--primary-soft); color: var(--primary-text); font-size: .95rem; }
+  .hint { margin: -2px 0 4px; text-align: center; font-size: .85rem; color: var(--muted); }
+  .soldout-note { display: block; padding: 14px 16px; border-radius: 12px; background: var(--oat); color: var(--ink); font-weight: 700; text-decoration: none; text-align: center; min-height: 44px; }
+  .soldout-note:hover { background: var(--line); }
+</style>

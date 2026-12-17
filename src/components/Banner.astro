@@ -1,0 +1,28 @@
+---
+// 季節活動橫幅：在 src/data/site.json 的 banner 設定
+//   text：橫幅文字（留空 "" 就不顯示）
+//   link：點橫幅要去的網址（可留空）
+//   endDate：結束日期，例如 "2026-12-31"，過了這天會自動隱藏（留空就一直顯示）
+import site from '../data/site.json';
+const { text, link, endDate } = site.banner || {};
+// 建置網站時已經過期的話，直接不產生
+const expired = endDate && new Date(`${endDate}T23:59:59+08:00`) < new Date();
+---
+{text && !expired && (
+  <div class="banner" data-end={endDate || ''} data-banner>
+    {link ? <a href={link}>{text} →</a> : <span>{text}</span>}
+  </div>
+)}
+
+<style>
+  .banner { margin: 18px auto 0; max-width: 1168px; padding: 12px 18px; border-radius: var(--radius-card); background: var(--primary-soft); color: var(--primary-text); text-align: center; font-weight: 700; }
+  .banner a { color: inherit; display: inline-flex; min-height: 24px; }
+  @media (max-width: 1200px) { .banner { margin-left: 16px; margin-right: 16px; } }
+</style>
+
+<script>
+  // 網站是靜態的，所以在客人瀏覽時再檢查一次日期（台灣時間），過期就藏起來
+  const el = document.querySelector('[data-banner]');
+  const end = el?.dataset.end;
+  if (end && new Date(`${end}T23:59:59+08:00`) < new Date()) el.hidden = true;
+</script>

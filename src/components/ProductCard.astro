@@ -1,0 +1,50 @@
+---
+// 商品卡片：正方形封面、名稱、價格、狀態標籤、新品標籤
+// data-* 屬性是給搜尋篩選小程式（scripts/filter.js）讀的
+import { STATUS, formatPrice, statusLabel, url } from '../lib/shop.js';
+import ProductImage from './ProductImage.astro';
+// eager：放在畫面最上面的卡片設 true，照片會立刻載入（其他的等捲到才載入）
+const { product: p, eager = false } = Astro.props;
+const tone = STATUS[p.status].tone;
+// 搜尋時會比對：名稱、標籤、子分類、一句話介紹
+const searchText = [p.name, p.subcategory, p.shortDesc, ...p.tags].join(' ').toLowerCase();
+---
+<a
+  class:list={['card', { soldout: p.status === '已售完' }]}
+  href={url(`/products/${p.id}/`)}
+  data-card
+  data-category={p.category}
+  data-sub={p.subcategory}
+  data-status={p.status}
+  data-price={p.price}
+  data-color={p.colors.join('|')}
+  data-level={p.level}
+  data-tag={p.tags.join('|')}
+  data-search={searchText}
+  data-created={p.createdAt}
+>
+  <div class="img">
+    <ProductImage name={p.images[0]} alt={`${p.name}商品照片`} eager={eager} sizes="(min-width: 1180px) 230px, (min-width: 640px) 33vw, 50vw" />
+    {p.isNew && <span class="pill new">新品</span>}
+  </div>
+  <div class="body">
+    <span class:list={['pill', tone]}>{statusLabel(p)}</span>
+    <h3>{p.name}</h3>
+    <p class="price">{formatPrice(p.price)}</p>
+  </div>
+</a>
+
+<style>
+  .card { display: flex; flex-direction: column; height: 100%; background: var(--card); border-radius: var(--radius-card); overflow: hidden; box-shadow: var(--shadow); color: var(--ink); text-decoration: none; transition: transform .3s ease, box-shadow .3s ease; }
+  /* 滑過時輕輕上浮 */
+  .card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .img { position: relative; aspect-ratio: 1; background: var(--oat); }
+  .img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .new { position: absolute; top: 8px; left: 8px; }
+  .body { padding: 10px 12px 14px; }
+  h3 { font-family: var(--font); font-weight: 500; font-size: 1rem; line-height: 1.5; margin: 8px 0 2px; }
+  .price { margin: 0; font-weight: 700; color: var(--primary-text); }
+  /* 已售完：圖片調淡 */
+  .soldout :global(img) { opacity: .45; filter: grayscale(.6); }
+  .soldout .price { color: var(--muted); }
+</style>

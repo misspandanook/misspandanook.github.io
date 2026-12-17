@@ -1,0 +1,25 @@
+---
+// 關於我：品牌故事。文字在 src/data/site.json 的 about 欄位修改
+import BaseLayout from '../layouts/BaseLayout.astro';
+import YarnBall from '../components/deco/YarnBall.astro';
+import site from '../data/site.json';
+import { url } from '../lib/shop.js';
+---
+<BaseLayout title="關於我" description={`認識${site.brandName}：${site.intro}`}>
+  <section class="section container narrow">
+    <div class="deco"><YarnBall size={120} color="var(--primary-deco)" /></div>
+    <h1>關於 {site.brandName}</h1>
+    <div class="stitch" aria-hidden="true"></div>
+    {site.about.map((t) => <p>{t}</p>)}
+    <p class="cta">
+      <a class="btn" href={url('/products/')}>開始逛逛</a>
+      <a class="btn ghost" href={url('/how-to-buy/')}>購買流程</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .narrow { max-width: 720px; }
+  .deco { margin-bottom: 8px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+</style>
