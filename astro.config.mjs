@@ -10,7 +10,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://misspandanook.github.io',
   base: '/',
   trailingSlash: 'always',
   integrations: [sitemap()], // 自動產生 sitemap.xml
